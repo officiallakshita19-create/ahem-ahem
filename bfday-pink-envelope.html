@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Boyfriend Day Surprise</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      font-family: 'Nunito', Arial, sans-serif;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .page {
+      display: none;
+      width: 100vw;
+      height: 100vh;
+      position: absolute;
+      top: 0;
+      left: 0;
+      background-size: cover;
+      background-position: center;
+      z-index: 1;
+      justify-content: center;
+      align-items: center;
+    }
+    .active {
+      display: flex !important;
+    }
+    .clickable {
+      cursor: pointer;
+      position: absolute;
+      z-index: 3;
+    }
+    /* Envelope seal button area */
+    #envelope-seal {
+      width: 80px;
+      height: 80px;
+      top: 53%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: rgba(255,255,255,0.01);
+    }
+    /* Greeting gift button */
+    #greeting-gift {
+      width: 100px;
+      height: 100px;
+      top: 54%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 26px;
+      background: rgba(255,255,255,0.01);
+      position: absolute;
+      z-index: 4;
+    }
+    /* Gifts clickable icons */
+    .gift-btn {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.01);
+    }
+    #gift-camera { top: 44%; left: 34%; }
+    #gift-flower { top: 44%; left: 50%; }
+    #gift-letter { top: 44%; left: 66%; }
+    /* Back button area for gifts pages */
+    .back-btn {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.01);
+      position: absolute;
+      top: 6%;
+      left: 6%;
+      cursor: pointer;
+      z-index: 5;
+    }
+    /* Responsive for mobile */
+    @media (max-width: 700px) {
+      #envelope-seal {
+        width: 48px;
+        height: 48px;
+      }
+      #greeting-gift {
+        width: 60px;
+        height: 60px;
+      }
+      .gift-btn, .back-btn {
+        width: 44px;
+        height: 44px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Envelope Page -->
+  <div id="page-envelope" class="page active" style="background-image: url('ss-envelope.jpg');">
+    <div id="envelope-seal" class="clickable"></div>
+  </div>
+  <!-- Greeting Page -->
+  <div id="page-greeting" class="page" style="background-image: url('ss-greeting.jpg');">
+    <div id="greeting-gift" class="clickable"></div>
+  </div>
+  <!-- Gifts Page -->
+  <div id="page-gifts" class="page" style="background-image: url('ss-gifts.jpg');">
+    <div id="gift-camera" class="gift-btn clickable" style="position:absolute;"></div>
+    <div id="gift-flower" class="gift-btn clickable" style="position:absolute;"></div>
+    <div id="gift-letter" class="gift-btn clickable" style="position:absolute;"></div>
+  </div>
+  <!-- Memories Page -->
+  <div id="page-memories" class="page" style="background-image: url('ss-memories.jpg');">
+    <div id="back-memories" class="back-btn clickable"></div>
+  </div>
+  <!-- Flower Page -->
+  <div id="page-flower" class="page" style="background-image: url('ss-flower.jpg');">
+    <div id="back-flower" class="back-btn clickable"></div>
+  </div>
+  <!-- Letter Page -->
+  <div id="page-letter" class="page" style="background-image: url('ss-letter.jpg');">
+    <div id="back-letter" class="back-btn clickable"></div>
+  </div>
+  <script>
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+    // Envelope seal click
+    document.getElementById('envelope-seal').onclick = function() {
+      showPage('page-greeting');
+    };
+    // Greeting gift click (now required to open gifts page)
+    document.getElementById('greeting-gift').onclick = function() {
+      showPage('page-gifts');
+    };
+    // Gifts icons click
+    document.getElementById('gift-camera').onclick = function() {
+      showPage('page-memories');
+    };
+    document.getElementById('gift-flower').onclick = function() {
+      showPage('page-flower');
+    };
+    document.getElementById('gift-letter').onclick = function() {
+      showPage('page-letter');
+    };
+    // Back buttons
+    document.getElementById('back-memories').onclick = function() {
+      showPage('page-gifts');
+    };
+    document.getElementById('back-flower').onclick = function() {
+      showPage('page-gifts');
+    };
+    document.getElementById('back-letter').onclick = function() {
+      showPage('page-gifts');
+    };
+  </script>
+</body>
+</html>
